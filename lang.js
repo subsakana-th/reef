@@ -61,6 +61,7 @@
   window.REEF_WAY = {
     tuna: ['ว่ายทั้งวันทั้งคืน น้ำจะได้ไหลผ่านเหงือก ถ้าหยุดก็จม เวลาว่ายตัวแทบไม่แกว่ง ใช้แรงจากหาง', 'Swims day and night so water keeps flowing over its gills, and it sinks if it stops. The body stays stiff and the tail does the work', '昼も夜も泳ぎ続け、えらに水を通す。止まると沈む。体はあまり曲げず、尾で進む'],
     saba: ['ตัวหนักกว่าน้ำ เลยต้องว่ายอยู่ตลอด และไปไหนมาไหนเป็นฝูง', 'Heavier than water, so it never stops swimming. Travels in schools', '水より重いので、いつも泳ぎ続ける。群れで行動する'],
+    saba1: ['ไม่มีถุงลม ปลากลุ่มนี้เลยว่ายอยู่ตลอด', 'Has no swim bladder. Fish of this group keep swimming all the time', '浮き袋がない。このなかまはいつも泳ぎ続ける'],
     shimaaji: ['ว่ายเป็นฝูง หากินโดยยืดปากเป็นกรวยดูดทราย แล้วพ่นทรายออก', 'Swims in schools. Stretches its mouth into a funnel, sucks up sand and spits the sand back out', '群れで泳ぐ。口をろうとのように伸ばして砂ごと吸い、砂だけはき出す'],
     sword: ['กลางวันลงไปอยู่ลึก กลางคืนขึ้นมาใกล้ผิวน้ำ บางวันก็ขึ้นมาอาบแดด', 'Stays deep by day and comes near the surface at night. Sometimes basks in the sun by day', '昼は深く、夜は水面近くへ。昼に水面で日光浴することもある'],
     gindara: ['หลายตัวขึ้นลงทุกวัน กลางคืนขึ้นมาตื้น ก่อนสว่างก็ลงไปลึก', 'Many travel up toward the surface at night and go back down before daylight', '夜は浅いほうへ上がり、明るくなる前に深いところへ戻るものが多い'],
