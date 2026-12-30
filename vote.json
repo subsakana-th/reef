@@ -1,0 +1,38 @@
+{
+ "round": "2027-01",
+ "api": "",
+ "options": [
+  {
+   "id": "aji",
+   "fish": "shimaaji",
+   "th": "กลุ่มอาจิ",
+   "en": "Aji family",
+   "ja": "アジのなかま",
+   "jp": "あじ"
+  },
+  {
+   "id": "kanpachi",
+   "fish": "kanpachi",
+   "th": "คัมปาจิ",
+   "en": "Kanpachi (greater amberjack)",
+   "ja": "カンパチ",
+   "jp": "かんぱち"
+  },
+  {
+   "id": "fugu",
+   "fish": "torafugu",
+   "th": "ปลาปักเป้า ฟุกุ",
+   "en": "Fugu (pufferfish)",
+   "ja": "フグ",
+   "jp": "ふぐ"
+  },
+  {
+   "id": "sake",
+   "fish": "sake",
+   "th": "แซลมอน",
+   "en": "Salmon",
+   "ja": "サケ",
+   "jp": "さけ"
+  }
+ ]
+}
