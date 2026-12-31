@@ -96,7 +96,7 @@ button,a{-webkit-tap-highlight-color:transparent}a:focus-visible{outline:3px sol
 .one{margin-top:8px}.wide.one{min-height:46px}
 .pic{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px}.pic b{display:inline}
 .pic svg,#cClip svg{width:21px;height:21px;fill:none;stroke:var(--pick);stroke-width:1.900;stroke-linejoin:round;stroke-linecap:round;flex:none}
-.th{display:block;background:#5FB3CF url(fish.webp?v=3) no-repeat;background-size:800% auto;aspect-ratio:3/2;border-radius:12px}
+.th{display:block;background:#5FB3CF url(fish.webp?v=4) no-repeat;background-size:800% auto;aspect-ratio:3/2;border-radius:12px}
 #kinds .th{width:58px;margin:0 auto 4px;border-radius:10px}#kinds button{padding:6px 2px;line-height:1.2;overflow-wrap:anywhere}
 #card{display:grid;grid-template-columns:1fr;gap:8px;width:min(380px,calc(100vw - 40px));max-width:none;padding:16px 20px 16px 22px}
 #card .who{padding-right:46px;min-width:0}#card #cKind{display:block;margin:1px 0 0}#card p{margin:3px 0 0}
@@ -156,7 +156,7 @@ body.panel #card #cFact,body.panel #cMore{display:none}
 @media (max-height:519px) and (min-aspect-ratio:1/1){#card.on~#roster{--low:172px}#rosterBtn>svg:first-child{display:none}}
 .way b{display:block;font-size:14px;color:var(--pick)}
 </style></head><body>
-<script src="lang.js?v=5"></script>
+<script src="lang.js?v=6"></script>
 <canvas id="c"></canvas>
 <header id="title"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37V22M20 30c-7 0-9-4-9-9M20 26c6 0 8-3 8-8" stroke="#C9698F" stroke-width="3.400" stroke-linecap="round" fill="none"/><circle cx="20" cy="15" r="8" fill="#F29BC6"/><circle cx="10" cy="19" r="6" fill="#F5B6D3"/><circle cx="29.500" cy="17" r="6.500" fill="#F7A9A0"/><path d="M16.800 15.500c1 1.700 4.800 1.700 6 0" stroke="#5b2b46" stroke-width="1.500" stroke-linecap="round" fill="none"/><circle cx="16.500" cy="12.800" r="1.300" fill="#3a2030"/><circle cx="23.300" cy="12.800" r="1.300" fill="#3a2030"/></svg><div><h1 data-t="Fluffy Aquarium"></h1><p data-t="Soft toys, warm water"></p></div></header>
 <a id="home" class="felt" href="https://subsakana.netlify.app/" lang="th"><span aria-hidden="true">←</span> ซับซากานะ</a>
@@ -198,7 +198,7 @@ body.panel #card #cFact,body.panel #cMore{display:none}
 // ───────────────────────── BOOT ─────────────────────────
 const THREE = await import('./three.module.min.js').catch(() => import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'))
   .catch(() => import('https://unpkg.com/three@0.170.0/build/three.module.min.js'));
-const { GAIT, FISH, U_FISH, GL_FISH, sculpt } = await import('./fish.js?v=3');
+const { GAIT, FISH, U_FISH, GL_FISH, sculpt } = await import('./fish.js?v=4');
 THREE.ColorManagement.enabled = false;            // all colours below are plain screen colours
 const QS = new URLSearchParams(location.search), TEST = QS.has('test');
 const $ = s => document.querySelector(s);
@@ -1172,6 +1172,16 @@ const LIFE = {
   *angler(f) { for (;;) { if (!lair(f, true)) { yield* drift(f, 'Looking for a place to hide', { y: 1 }); yield; continue; } yield* restOn(f, rr(13, 24), 'Waving its lure', { sink: f.low - .06, lure: 1 }); if (R() < .6) yield* creep(f, 'Shuffling over the sand', .4); yield; } },
   *frog(f) { for (;;) { if (!f.lair && !lair(f, true)) { yield* drift(f, 'Looking for a place to hide', { y: 1 }); yield; continue; } yield* restOn(f, rr(6, 12), 'Waving its lure', { lure: 1 }); yield* creep(f, 'Clambering along on its fins', .42); yield; } },
   *stone(f) { for (;;) { if (!lair(f, true)) { yield* drift(f, 'Looking for a place to hide', { y: 1 }); yield; continue; } yield* restOn(f, rr(24, 40), 'Sitting still as a stone', { sink: f.low - f.K.S.H * f.scale * .45 }); if (R() < .5) yield* creep(f, 'Shuffling over the sand', .35); yield; } },
+  *turf(f) {                             // ayu: one patch of algae on the rock, and nobody else on it
+    for (let i = 0; ; i++) {
+      if (!f.patch || i % 7 === 6) { f.patch = null; for (let k = 0; k < 40 && !f.patch; k++) { const h = march(V(rr(-3, 3.4), rr(.35, 2.6), 6), V(rr(-.2, .2), 0, -1).normalize(), 9); if (!h) continue; const n = sdGrad(h, V()); if (Math.abs(n.y) > .7) continue; for (const s of R() < .5 ? [1, -1] : [-1, 1]) { const d = n.clone().multiplyScalar(-.55).add(V(s * .85, -.12, .1)).normalize(), q = h.clone().addScaledVector(d, -(f.K.L * .5 * f.scale + .13)); if (roomy(q, f.rad * .90)) { f.patch = { q, h }; break; } } } }
+      const P = f.patch; if (!P) { yield* drift(f, 'Looking for a rock to live by'); yield; continue; }
+      f.doing = 'Off to its patch of algae'; if (yield* go(f, P.q, { near: .3, t: 8 })) { f.doing = 'Scraping algae off the rock'; try { f.peck = 1; yield* stay(f, rr(3, 6), { at: P.q, face: () => P.h }); } finally { f.peck = 0; } }
+      const foe = simT > (f.ramT ?? 0) && ANIMALS.filter(o => o !== f && o.script && !o.busy && !o.held && !o.leaving && !o.arriving && !isLow(o) && o.kind !== 'clown' && o.rad < f.rad * 1.6 && o.pos.distanceTo(P.q) < 1.9).sort((a, b) => a.pos.distanceTo(P.q) - b.pos.distanceTo(P.q))[0];
+      if (foe) { f.ramT = simT + 14; f.doing = ['Ramming {} off its patch', foe]; feel(f, '!'); f.face = null; let e = 0; while (e < 2.2 && !foe.held && !foe.gone && f.pos.distanceTo(foe.pos) > (f.rad + foe.rad) * .72) { e += DT; f.goal = foe.pos; f.vm = 2.5; yield; } if (foe.script && !foe.held && !foe.gone && !foe.busy) run(foe, fleeFrom(foe, f)); log('ram', `${f.name} → ${foe.name}`); }
+      else { const p = freeSpot(f, V(P.q.x, P.q.y + .4, P.q.z + .6), .5, 1.5); if (p) { f.doing = 'Patrolling its patch'; yield* go(f, p, { near: .35, t: 6, v: .85 }); yield* stay(f, rr(.8, 2), { at: p }); } } yield;
+    }
+  },
   *deep(f) { for (;;) { try { f.lureOn = 1; yield* drift(f, 'Hanging still, lure aglow', { v: .55, t: rr(5, 10) }); } finally { f.lureOn = 0; } yield; } },
   *knife(f) { for (;;) { yield* drift(f, 'Rippling its long belly fin', { y: 1.7 }); const p = f.pos.clone().addScaledVector(f.fwd, -1.1); if (R() < .7 && roomy(p, f.rad)) { f.doing = 'Backing up without turning'; try { f.back = true; yield* go(f, p, { near: .2, t: 4, v: .8 }); } finally { f.back = false; } } yield; } },
   *trunk(f) { for (;;) { yield* drift(f, 'Sensing its way around', { y: 1.3, t: rr(1, 2) }); yield* pickSand(f, 'Probing the sand with its trunk', { tilt: -.5, puff: 3 }); yield; } },
