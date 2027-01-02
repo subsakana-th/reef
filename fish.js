@@ -111,6 +111,8 @@ export const FISH = {
   insijut: { life: 'saba', gait: 'saba', nonstop: 1, pack: 'insijut', way: 'saba1', w: 'อินทรีจุด', v: 1.1, L: 1.35, H: .180, W: .125, tp: .13, tw: .2, ns: .54, tail: ['fork', .36], up: [[.18, .28, .08, { fr: .5, sl: .2 }], [-.34, .10, .10, { fr: .3, sl: .7 }]], dn: [[-.38, .10, .10, { fr: .3, sl: .7 }]], finlet: 5, pec: { s: .18 }, pel: { s: .10 }, er: .042, mouth: { w: .54, d: .07 }, c: ['#5F9190', '#F6F8F4', '#3B4A48', '', '#6F9490', '#6F9490', '#33423F'], mk: [[1, 9.5, .27, -.40, .35]], a: [.9] },
   /* ตอน 27 */
   ayu: { life: 'turf', gait: 'plain', way: 'ayu', w: 'ปลาอายุ', v: 1.0, L: 1.4, H: .150, W: .100, tp: .34, tw: .28, ns: .78, tail: ['fork', .32], up: [[.05, .15, .17, { fr: .45, sl: .5 }], [-.63, .035, .055, { sl: .8 }]], dn: [[-.46, .20, .09, { fr: .5, sl: .2 }]], pec: { s: .16, y: -.52 }, pel: { s: .11, z: .02 }, er: .038, mouth: { w: .52, d: .07, el: -.14 }, c: ['#7C8443', '#F7F4E2', '#FFC61A', '', '', '#C9BC5E', '#F2B53A'], mk: [[6, .185, .024, .042, 0]], a: [1] },
+  /* ตอน 29 */
+  salat: { life: 'dad', gait: 'knife', night: 'knife', way: 'knife', w: 'ปลาสลาด', mode: 'slow', v: .65, L: 1.2, H: .172, W: .085, tp: .08, tw: .3, ns: .60, mf: .15, mb: .3, hump: .04, tail: ['none'], up: [[-.02, .030, .12, { sl: .6, fr: .6 }]], dn: [[-.34, .66, .11, { fr: .5 }]], pec: { s: .18 }, er: .040, hd: .18, c: ['#8A8068', '#F0EEE4', '#6B614B', '', '', '#5A5347', '#47443F'], mk: [], a: [] },
 };
 
 export const U_FISH = /* glsl */`
